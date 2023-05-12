@@ -8,15 +8,18 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     * Tabla complementaria para controlar
+     * los diferentes estilos en los cuales
+     * están basados los diferentes eventos
      */
     public function up(): void
     {
         Schema::create('styles_events', function (Blueprint $table) {
-            $table->id();
             $table->unsignedBigInteger('style_id');
             $table->unsignedBigInteger('event_id');
             $table->timestamps();
 
+            $table->primary(['style_id', 'event_id']);
             $table->foreign('style_id')
                 ->references('id')
                 ->on('styles')

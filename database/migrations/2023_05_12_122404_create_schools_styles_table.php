@@ -8,16 +8,18 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     * Tabla complementaria para controlar
+     * los diferentes estilos de baile
+     * que son enseñados en las escuelas
      */
     public function up(): void
     {
         Schema::create('schools_styles', function (Blueprint $table) {
-            $table->id();
             $table->unsignedBigInteger('school_id');
             $table->unsignedBigInteger('style_id');
-            $table->string('ticket');
             $table->timestamps();
 
+            $table->primary(['school_id', 'style_id']);
             $table->foreign('school_id')
                 ->references('id')
                 ->on('schools')

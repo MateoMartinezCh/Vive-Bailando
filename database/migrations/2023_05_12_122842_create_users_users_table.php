@@ -8,17 +8,19 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     * Tabla complementaria para controlar
+     * las conversaciones entre usuarios
      */
     public function up(): void
     {
         Schema::create('users_users', function (Blueprint $table) {
-            $table->id();
             $table->unsignedBigInteger('user1_id');
             $table->unsignedBigInteger('user2_id');
             $table->text('message');
             $table->time('delivery_date');
             $table->timestamps();
 
+            $table->primary(['user1_id', 'user2_id']);
             $table->foreign('user1_id')
                 ->references('id')
                 ->on('users')

@@ -20,7 +20,9 @@ return new class extends Migration
             $table->time('ends_at');
             $table->unsignedBigInteger('user_id');
             $table->timestamps();
-
+            /**
+             * Clave ajena de user para saber quién organizó el evento
+             */
             $table->foreign('user_id')
                 ->references('id')
                 ->on('users')

@@ -8,16 +8,18 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     * Tabla complementaria para controlar
+     * los usuarios que actuan en eventos
      */
     public function up(): void
     {
         Schema::create('users_events', function (Blueprint $table) {
-            $table->id();
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('event_id');
             $table->string('ticket');
             $table->timestamps();
 
+            $table->primary(['user_id','event_id']);
             $table->foreign('user_id')
                 ->references('id')
                 ->on('users')
