@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('users_users', function (Blueprint $table) {
+        Schema::create('users_chat', function (Blueprint $table) {
             $table->unsignedBigInteger('user1_id');
             $table->unsignedBigInteger('user2_id');
             $table->text('message');
@@ -40,6 +40,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users_users');
+        Schema::dropIfExists('users_chat');
     }
 };
