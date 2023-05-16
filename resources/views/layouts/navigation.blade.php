@@ -36,6 +36,11 @@
                         @lang('Pubs')
                     </x-nav-link>
                 </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('styles.index')" :active="request()->routeIs('styles.*')">
+                        @lang('Styles')
+                    </x-nav-link>
+                </div>
             </div>
             @if (app()->getLocale() == 'en')
             <button type="button" data-dropdown-toggle="language-dropdown-menu" class="inline-flex items-center font-medium justify-end px-4 py-2 text-sm text-gray-900 dark:text-white rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:text-white">

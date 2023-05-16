@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->text('description');
-            $table->time('origin_date');
+            $table->date('origin_date');
             $table->timestamps();
         });
     }
