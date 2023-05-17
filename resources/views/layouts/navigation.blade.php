@@ -246,6 +246,9 @@
             <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('test')">
                 @lang('Pubs')
             </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('styles.index')" :active="request()->routeIs('styles.*')">
+                @lang('Styles')
+            </x-responsive-nav-link>
         </div>
         @auth
 
