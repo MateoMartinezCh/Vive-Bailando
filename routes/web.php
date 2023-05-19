@@ -24,13 +24,13 @@ Route::get('/', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard'); */
 
-// Routes accessible to all users
-Route::resource('styles', StyleController::class)->only(['index', 'show']);
-
 // Routes accessible only to administrators
 Route::middleware('admin')->group(function () {
     Route::resource('styles', StyleController::class)->only(['create', 'store', 'edit', 'update', 'destroy']);
 });
+// Routes accessible to all users
+Route::resource('styles', StyleController::class)->only(['index', 'show']);
+
 
 
 Route::middleware('auth')->group(function () {

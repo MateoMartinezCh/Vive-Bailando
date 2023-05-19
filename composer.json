@@ -14,7 +14,6 @@
         "munafio/chatify": "^1.6"
     },
     "require-dev": {
-        "andyabih/laravel-to-uml": "^1.0",
         "fakerphp/faker": "^1.9.1",
         "laravel/breeze": "^1.21",
         "laravel/pint": "^1.0",
