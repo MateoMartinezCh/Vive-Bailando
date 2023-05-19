@@ -1,0 +1,9 @@
+<button type="submit" class="block w-full text-white bg-primary-100">100</button>
+<button type="submit" class="block w-full text-white bg-primary-200">200</button>
+<button type="submit" class="block w-full text-white bg-primary-300">300</button>
+<button type="submit" class="block w-full text-white bg-primary-400">400</button>
+<button type="submit" class="block w-full text-white bg-primary-500">500</button>
+<button type="submit" class="block w-full text-white bg-primary-600">600</button>
+<button type="submit" class="block w-full text-white bg-primary-700">700</button>
+<button type="submit" class="block w-full text-white bg-primary-800">800</button>
+<button type="submit" class="block w-full text-white bg-primary-900">900</button>
