@@ -24,6 +24,12 @@
         </div>
 
         <div>
+            <x-input-label for="surnames" :value="__('Surnames')" />
+            <x-text-input id="surnames" name="surnames" type="text" class="mt-1 block w-full" :value="old('surnames', $user->surnames)" required autofocus autocomplete="surnames" />
+            <x-input-error class="mt-2" :messages="$errors->get('surnames')" />
+        </div>
+
+        <div>
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
             <x-input-error class="mt-2" :messages="$errors->get('email')" />

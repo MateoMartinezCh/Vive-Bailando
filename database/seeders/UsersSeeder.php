@@ -20,6 +20,16 @@ class UsersSeeder extends Seeder
         $user->email = 'mateo@mateo.com';
         $user->password = '$2y$10$KJ6rDGVZnPGaTHr5t1nhLeTZExaFeWeeV9.m0X4QoJdL9kGI1AT5O';
         $user->theme = 'dark';
+        $user->role = 'ADMIN';
         $user->save();
+        $user2 = new User();
+        $user2->id = 2;
+        $user2->name = 'Samuel';
+        $user2->surnames = 'Martínez Chazarra';
+        $user2->email = 'samuel@samuel.com';
+        $user2->password = '$2y$10$KJ6rDGVZnPGaTHr5t1nhLeTZExaFeWeeV9.m0X4QoJdL9kGI1AT5O';
+        $user2->theme = 'light';
+        $user->role = 'DANCER';
+        $user2->save();
     }
 }

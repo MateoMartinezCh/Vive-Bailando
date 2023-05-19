@@ -24,7 +24,14 @@ Route::get('/', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard'); */
 
+// Routes accessible to all users
 Route::resource('styles', StyleController::class)->only(['index', 'show']);
+
+// Routes accessible only to administrators
+Route::middleware('admin')->group(function () {
+    Route::resource('styles', StyleController::class)->only(['create', 'store', 'edit', 'update', 'destroy']);
+});
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

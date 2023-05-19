@@ -21,7 +21,7 @@ class StyleController extends Controller
      */
     public function create()
     {
-        //
+        return view('styles.create');
     }
 
     /**
@@ -29,7 +29,12 @@ class StyleController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $style = new Style();
+        $style->name = $request->get("name");
+        $style->description = $request->get("description");
+        $style->origin_date = $request->get("origin_date");
+        $style->save();
+        return redirect()->route('styles.index')->with('success', 'Style created successfully.');
     }
 
     /**
@@ -46,15 +51,30 @@ class StyleController extends Controller
      */
     public function edit(Style $style)
     {
-        //
+        return view('styles.edit', ['style'=>$style]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Style $style)
+    public function update(Request $request, int $styleid)
     {
-        //
+        // Find the style by ID
+        $style = Style::findOrFail($styleid);
+
+        // Validate the request data
+        $validatedData = $request->validate([
+            'name' => 'required|string',
+            'description' => 'required|string',
+            'origin_date' => 'required|string',
+            // Add more validation rules for other fields
+        ]);
+
+        // Update the style with the validated data
+        $style->update($validatedData);
+
+        // Optionally, you can redirect the user to a specific page after the update
+        return redirect()->route('styles.index')->with('success', 'Style updated successfully');
     }
 
     /**
@@ -62,6 +82,10 @@ class StyleController extends Controller
      */
     public function destroy(Style $style)
     {
-        //
+        $style = Style::findOrFail($style->id);
+        $style->delete();
+        $styles = Style::orderBy('created_at', 'desc')->get();
+        return redirect()->route('styles.index')
+            ->with('success', 'Style deleted successfully.');
     }
 }

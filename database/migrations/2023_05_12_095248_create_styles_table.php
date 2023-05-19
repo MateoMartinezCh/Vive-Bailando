@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->text('description');
+            $table->text('musical_instruments');
+            $table->text('origins');
             $table->date('origin_date');
             $table->timestamps();
         });
