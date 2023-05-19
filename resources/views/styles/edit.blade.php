@@ -19,6 +19,18 @@
                         :value="$style->description ?? old('description')" required autofocus autocomplete="description" />
                     <x-input-error :messages="$errors->get('description')" class="mt-2" />
                 </div>
+                <div>
+                    <x-input-label for="musical_instruments" :value="__('Musical Instruments')" />
+                    <x-text-input id="musical_instruments" class="block mt-1 w-full" type="text" name="musical_instruments"
+                        :value="$style->musical_instruments ?? old('musical_instruments')" required autofocus autocomplete="musical_instruments" />
+                    <x-input-error :messages="$errors->get('musical_instruments')" class="mt-2" />
+                </div>
+                <div>
+                    <x-input-label for="origins" :value="__('Stylistic origins')" />
+                    <x-text-input id="origins" class="block mt-1 w-full" type="text" name="origins"
+                        :value="$style->origins ?? old('origins')" required autofocus autocomplete="origins" />
+                    <x-input-error :messages="$errors->get('origins')" class="mt-2" />
+                </div>
                 <x-datepicker id="origin_date" type="text" class="mt-4" name="origin_date" :value="$style->origin_date ?? old('origin_date')">
                 </x-datepicker>
                 <x-primary-button class="mt-4">

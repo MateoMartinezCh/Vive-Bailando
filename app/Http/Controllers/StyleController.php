@@ -33,6 +33,8 @@ class StyleController extends Controller
         $style->name = $request->get("name");
         $style->description = $request->get("description");
         $style->origin_date = $request->get("origin_date");
+        $style->musical_instruments = $request->get("musical_instruments");
+        $style->origins = $request->get("origins");
         $style->save();
         return redirect()->route('styles.index')->with('success', 'Style created successfully.');
     }

@@ -16,6 +16,8 @@ class Style extends Model
     protected $fillable = [
         'name',
         'description',
+        'musical_instruments',
+        'origins',
         'origin_date',
     ];
      /**
