@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('surnames');
             /*             $table->string('stagename')->unique(); */
             $table->string('email')->unique();
+            $table->string('thumbnail_img');
+            $table->string('banner_img');
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('theme', ['dark', 'light']);

@@ -33,7 +33,7 @@
                 </div>
                 <x-datepicker id="origin_date" type="text" class="mt-4" name="origin_date" :value="$style->origin_date ?? old('origin_date')">
                 </x-datepicker>
-                <x-primary-button class="mt-4">
+                <x-primary-button class="mt-4 text-xs">
                     {{ __('Edit') }}
                 </x-primary-button>
                 <a href="{{ route('styles.index') }}"

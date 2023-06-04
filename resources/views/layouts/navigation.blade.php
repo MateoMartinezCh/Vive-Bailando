@@ -27,7 +27,7 @@
                     </x-nav-link>
                 </div>
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                    <x-nav-link :href="route('home')" :active="request()->routeIs('test')">
+                    <x-nav-link :href="route('dancers.index')" :active="request()->routeIs('dancers.index')">
                         @lang('Dancers')
                     </x-nav-link>
                 </div>
@@ -239,7 +239,7 @@
             <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('test')">
                 @lang('Schools')
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('test')">
+            <x-responsive-nav-link :href="route('dancers.index')" :active="request()->routeIs('dancers.index')">
                 @lang('Dancers')
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('test')">

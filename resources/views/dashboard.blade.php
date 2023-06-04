@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot name="header">
+    <x-slot name="slot">
 
         <div class="p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400"
             role="alert">
@@ -19,7 +19,10 @@
         <div class="p-4 text-sm text-gray-800 rounded-lg bg-gray-50 dark:bg-gray-800 dark:text-gray-300" role="alert">
             <span class="font-medium">Dark alert!</span> Change a few things up and try submitting again.
         </div>
-
+    <x-primary-link>primary-link</x-primary-link>
+    <x-primary-button>primary-button</x-primary-button>
+    <x-secondary-button>secondary-button</x-secondary-button>
+    <x-danger-button>danger-button</x-danger-button>
     </x-slot>
 
 </x-app-layout>

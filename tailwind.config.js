@@ -23,6 +23,10 @@ export default {
                 800: "#6E3FFF",
                 900: "#6533FF",
             },
+            'background': '#111827',
+            'nav_background': '#1F2937',
+            'card_background': '#374151',
+
         },
         extend: {
             fontFamily: {

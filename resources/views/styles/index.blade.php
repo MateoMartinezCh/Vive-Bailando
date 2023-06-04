@@ -31,7 +31,7 @@
                         @endif
                     @endauth
                 @empty
-                    <p>No hay ningún Estilo</p>
+                    <p class='text-center'>@lang('There\'s no styles')</p>
                 @endforelse
             </div>
         </div>

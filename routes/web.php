@@ -15,14 +15,13 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+/* Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard'); */
 
 Route::get('/', function () {
     return view('dashboard');
 })->name('home');
-
-/* Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard'); */
 
 // Routes accessible only to administrators
 Route::middleware('admin')->group(function () {
@@ -31,8 +30,7 @@ Route::middleware('admin')->group(function () {
 // Routes accessible to all users
 Route::resource('styles', StyleController::class)->only(['index', 'show']);
 
-
-
+Route::get('/dancers',[ProfileController::class, 'index'])->name('dancers.index');
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
