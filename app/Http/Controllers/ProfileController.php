@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\Style;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,7 +19,8 @@ class ProfileController extends Controller
     public function index()
     {
         $dancers = User::orderBy('created_at', 'desc')->get();
-        return view('dancers.index', compact('dancers'));
+        $styles = Style::orderBy('name', 'desc')->get();
+        return view('dancers.index', compact('dancers', 'styles'));
     }
     /**
      * Display the user's profile form.
