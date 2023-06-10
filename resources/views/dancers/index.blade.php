@@ -51,7 +51,7 @@
                 class="grid w-3/4 md:grid-cols-3 grid-cols-1 me-4 text-sm font-medium text-gray-900 rounded-lg bg-white border border-gray-200 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
                 @forelse($dancers as $dancer)
                     <x-card card_header="{{ $dancer->name }} {{ $dancer->surnames }}"
-                        card_thumbnail="{{ $dancer->thumbnail_img }}"></x-card>
+                        card_thumbnail="{{ $dancer->thumbnail_img }}" route="dancers.show" id="{{ $dancer->id }}"></x-card>
                 @empty
                     <p class='text-center'>@lang('There\'s no dancers')</p>
                 @endforelse

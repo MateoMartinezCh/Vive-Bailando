@@ -31,6 +31,7 @@ Route::middleware('admin')->group(function () {
 Route::resource('styles', StyleController::class)->only(['index', 'show']);
 
 Route::get('/dancers',[ProfileController::class, 'index'])->name('dancers.index');
+Route::get('/dancers/{user}',[ProfileController::class, 'show'])->name('dancers.show');
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

@@ -22,6 +22,16 @@ class ProfileController extends Controller
         $styles = Style::orderBy('name', 'desc')->get();
         return view('dancers.index', compact('dancers', 'styles'));
     }
+
+     /**
+     * Display the specified resource.
+     */
+    public function show(int $id)
+    {
+        $dancer = User::findOrFail($id);
+        return view('dancers.show', compact('dancer'));
+    }
+
     /**
      * Display the user's profile form.
      */
