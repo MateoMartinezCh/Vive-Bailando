@@ -2,8 +2,8 @@
     <x-slot name="slot">
         <div class="profile-page">
             <section class="relative block h-500-px">
-                <div class="absolute top-0 w-full h-full bg-center bg-cover"
-                    style="background-image: url('');">
+                <div class="absolute top-28 w-full h-full bg-center bg-cover"
+                    style="background-image: url({{ empty($dancer->banner_img) ? asset('/storage/dancers-banners/default.jpg)') : $card_thumbnail }}";>
                     <span id="blackOverlay" class="w-full h-full absolute opacity-50 bg-black"></span>
                 </div>
                 <div class="top-auto bottom-0 left-0 right-0 w-full absolute pointer-events-none overflow-hidden h-70-px"
@@ -83,28 +83,12 @@
                                             warm, intimate feel with a solid groove structure. An
                                             artist of considerable range.
                                         </p>
-                                        <a href="#pablo" class="font-normal text-pink-500">Show more</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <footer class="relative bg-blueGray-200 pt-8 pb-6 mt-8">
-                    <div class="container mx-auto px-4">
-                        <div class="flex flex-wrap items-center md:justify-between justify-center">
-                            <div class="w-full md:w-6/12 px-4 mx-auto text-center">
-                                <div class="text-sm text-blueGray-500 font-semibold py-1">
-                                    Made with <a href="https://www.creative-tim.com/product/notus-js"
-                                        class="text-blueGray-500 hover:text-gray-800" target="_blank">Notus JS</a> by <a
-                                        href="https://www.creative-tim.com"
-                                        class="text-blueGray-500 hover:text-blueGray-800" target="_blank"> Creative
-                                        Tim</a>.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </footer>
             </section>
         </div>
         <div class="flex flex-col">

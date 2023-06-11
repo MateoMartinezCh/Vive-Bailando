@@ -2,7 +2,9 @@ import defaultTheme from "tailwindcss/defaultTheme";
 import forms from "@tailwindcss/forms";
 
 /** @type {import('tailwindcss').Config} */
-export default {
+const withMT = require("@material-tailwind/react/utils/withMT");
+
+module.exports = withMT({
     content: [
         "./vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php",
         "./storage/framework/views/*.php",
@@ -23,10 +25,9 @@ export default {
                 800: "#6E3FFF",
                 900: "#6533FF",
             },
-            'background': '#111827',
-            'nav_background': '#1F2937',
-            'card_background': '#374151',
-
+            background: "#111827",
+            nav_background: "#1F2937",
+            card_background: "#374151",
         },
         extend: {
             fontFamily: {
@@ -36,4 +37,4 @@ export default {
     },
 
     plugins: [forms, require("flowbite/plugin")],
-};
+});
