@@ -1,8 +1,8 @@
 <x-app-layout>
     <x-slot name="slot">
         <x-h1 class="text-center">@lang('Find your perfect school to learn to dance')</x-h1>
-        <div class="row flex mt-10 flex-col align-middle content-center">
-            <div class="px-8">
+        <div class="row flex mt-10  flex-col align-middle content-center">
+            <div class="px-8 mb-10">
                 <form>
                     <div class="flex">
                         <label for="location-search"
@@ -183,5 +183,8 @@
                 @endforelse
             </div>
         </div>
+    </x-slot>
+    <x-slot name="footer">
+        <x-footer></x-footer>
     </x-slot>
 </x-app-layout>

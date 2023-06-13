@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('location');
+            $table->text('thumbnail_img')->nullable();
             $table->text('description');
             $table->integer('phone');
             $table->timestamps();

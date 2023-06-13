@@ -20,5 +20,6 @@ class DatabaseSeeder extends Seeder
         // ]);
         $this->call(StylesSeeder::class);
         $this->call(UsersSeeder::class);
+        $this->call(SchoolsSeeder::class);
     }
 }

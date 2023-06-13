@@ -21,15 +21,15 @@ window.addEventListener("scroll", function () {
 
   var scrollPosition =
     window.pageYOffset || document.documentElement.scrollTop;
-  var targetPosition = 1000; // Altura a la que el video estará completamente tapado
-  var maxOpacity = 1; // Opacidad máxima cuando el video esté tapado por completo
+  var targetPosition = 700; // Altura a la que el video estará completamente tapado
+  var maxOpacity = 0.99; // Opacidad máxima cuando el video esté tapado por completo
   var overlayOpacity = Math.min(
     scrollPosition / targetPosition,
     maxOpacity
   );
 
   overlay.style.transition = "background-color 0.5s"; // Ajusta la duración de la transición según tus necesidades
-  overlay.style.backgroundColor = `rgba(0, 0, 0, ${overlayOpacity})`;
+  overlay.style.backgroundColor = `rgba(9, 20, 44, ${overlayOpacity})`;
 });
 
 

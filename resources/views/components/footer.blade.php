@@ -20,8 +20,8 @@
         color: #fff;
     }
 </style>
-<footer class="bg-neutral-900 text-center text-white">
-    <div class="flex justify-center gap-4 mb-3">
+<footer class="bg-neutral-900 text-center text-white dark:bg-gray-800">
+    <div class="flex justify-center gap-4 pt-2 mb-3">
         <a href="https://www.facebook.com" class="social-icon dark:bg-blue-400 dark:hover:bg-blue-600">
             <i class="fab fa-facebook text-white"></i>
         </a>
@@ -44,7 +44,7 @@
     <!-- Newsletter sign-up form -->
     <div>
         <form action="">
-            <div class="gird-cols-1 grid items-center justify-center gap-4 md:grid-cols-3">
+            <div class="grid-cols-1 grid items-center justify-center gap-4 md:grid-cols-3">
                 <div class="md:mb-6 md:ml-auto">
                     <p class="">
                         <strong>Sign up for our newsletter</strong>

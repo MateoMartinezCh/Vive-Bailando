@@ -35,9 +35,11 @@ class SchoolController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(School $school)
+    public function show(int $id)
     {
-        //
+       
+        $school = School::findOrFail($id);
+        return view('schools.show', compact('school'));
     }
 
     /**

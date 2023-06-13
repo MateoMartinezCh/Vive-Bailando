@@ -28,8 +28,6 @@ class ProfileController extends Controller
      */
     public function show(int $id)
     {
-        $dancer = User::findOrFail($id);
-        return view('dancers.show', compact('dancer'));
     }
 
     /**
