@@ -1,32 +1,63 @@
-<x-app-layout>
-    <x-slot name="slot">
-        {{-- <x-alert type="danger">Danger Alert!</x-alert>
-        <x-alert type="info">Info Alert!</x-alert>
-        <x-alert type="success">Success Alert!</x-alert>
-        <x-alert type="warning">Warning Alert!</x-alert>
-        <x-alert type="dark">Dark Alert!</x-alert>
-        <x-primary-link>primary-link</x-primary-link>
-        <x-primary-button>primary-button</x-primary-button>
-        <x-secondary-button>secondary-button</x-secondary-button>
-        <x-danger-button>danger-button</x-danger-button>
-        <x-heart-svg></x-heart-svg> --}}
-        <div class="relative overflow-hidden">
-            <video class="w-full h-full object-cover" autoplay loop muted>
-                <source src="{{ asset('/storage/video.mp4') }}" type="video/mp4">
-                <!-- Si deseas agregar más formatos de video compatibles, puedes usar las etiquetas <source> adicionales aquí -->
-            </video>
-            <div
-                class="absolute top-0 right-0 bottom-0 left-0 h-full w-full overflow-hidden bg-[hsla(0,0%,0%,0.75)] bg-fixed">
-                <div class="flex h-full items-center justify-center">
-                    <div class="px-6 text-center text-white {{-- dark:text-primary-400 --}} md:px-12">
-                        <h1 class="mb-16 text-5xl font-bold tracking-tight md:text-6xl xl:text-7xl">
-                            @lang('IMPROVE YOUR LIFE STYLE') <br/> <span class="dark:text-primary-900">@lang('DANCING')</span>
-                        </h1>
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset('/favicon.ico') }}">
+
+    <title>{{ config('app.name', 'Laravel') }}</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.6.5/datepicker.min.js"></script>
+
+    <!-- Scripts -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+@auth
+
+    <body class="font-sans antialiased {{ auth()->user()->theme }}">
+    @else
+
+        <body class="font-sans antialiased dark">
+        @endauth
+        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+            @include('layouts.navigation')
+
+            <!-- Page Heading -->
+            @if (isset($header))
+                <header class="bg-white dark:bg-gray-800 shadow">
+                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                        {{ $header }}
+                    </div>
+                </header>
+            @endif
+
+            <!-- Page Content -->
+            <main>
+                <div class="relative overflow-hidden">
+                    <video class="w-full h-full object-cover" autoplay loop muted>
+                        <source src="{{ asset('/storage/video.mp4') }}" type="video/mp4">
+                        <!-- Si deseas agregar más formatos de video compatibles, puedes usar las etiquetas <source> adicionales aquí -->
+                    </video>
+                    <div
+                        class="absolute top-0 right-0 bottom-0 left-0 h-full w-full overflow-hidden bg-[hsla(0,0%,0%,0.75)] bg-fixed">
+                        <div class="flex h-full items-center justify-center">
+                            <div class="px-6 text-center text-white {{-- dark:text-primary-400 --}} md:px-12">
+                                <h1 class="mb-16 text-5xl font-bold tracking-tight md:text-6xl xl:text-7xl">
+                                    @lang('IMPROVE YOUR LIFE STYLE') <br /> <span
+                                        class="dark:text-primary-900">@lang('DANCING')</span>
+                                </h1>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        {{-- <div class="relative -mt-12 lg:-mt-24">
+                {{-- <div class="relative -mt-12 lg:-mt-24">
             <svg viewBox="0 0 1428 174" version="1.1" xmlns="http://www.w3.org/2000/svg"
                 xmlns:xlink="http://www.w3.org/1999/xlink">
                 <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -49,136 +80,283 @@
                 </g>
             </svg>
         </div> --}}
-        <section class="bg-white dark:bg-gray-900 border-b py-8">
-            <div class="container max-w-5xl mx-auto m-8">
-                <h2 class="w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800">
-                    Title
-                </h2>
-                <div class="w-full mb-4">
-                    <div class="h-1 mx-auto gradient w-64 opacity-25 my-0 py-0 rounded-t"></div>
-                </div>
-                <div class="flex flex-wrap">
-                    <div class="w-5/6 sm:w-1/2 p-6">
-                        <h3 class="text-3xl text-gray-800 font-bold leading-none mb-3">
-                            Lorem ipsum dolor sit amet
-                        </h3>
-                        <p class="text-gray-600 mb-8">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc commodo
-                            posuere et
-                            sit amet ligula.
-                            <br />
-                            <br />
+                <section class="bg-white dark:bg-gray-900 border-b py-8">
+                    <div class="container max-w-5xl mx-auto m-8">
+                        <h2 class="w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800">
+                            Title
+                        </h2>
+                        <div class="w-full mb-4">
+                            <div class="h-1 mx-auto gradient w-64 opacity-25 my-0 py-0 rounded-t"></div>
+                        </div>
+                        <div class="flex flex-wrap">
+                            <div class="w-5/6 sm:w-1/2 p-6">
+                                <h3 class="text-3xl text-gray-800 font-bold leading-none mb-3">
+                                    Lorem ipsum dolor sit amet
+                                </h3>
+                                <p class="text-gray-600 mb-8">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc
+                                    commodo
+                                    posuere et
+                                    sit amet ligula.
+                                    <br />
+                                    <br />
 
-                        </p>
-                    </div>
+                                </p>
+                            </div>
 
-                </div>
-                <div class="flex flex-wrap flex-col-reverse sm:flex-row">
-                    <div class="w-full sm:w-1/2 p-6 mt-6">
-                        <div class="align-middle">
-                            <h3 class="text-3xl text-gray-800 font-bold leading-none mb-3">
-                                Lorem ipsum dolor sit amet
-                            </h3>
-                            <p class="text-gray-600 mb-8">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc
-                                commodo
-                                posuere et sit amet ligula.
-                                <br />
-                                <br />
-                            </p>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="bg-white border-b py-8">
-            <div class="container mx-auto flex flex-wrap pt-4 pb-12">
-                <h2 class="w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800">
-                    Title
-                </h2>
-                <div class="w-full mb-4">
-                    <div class="h-1 mx-auto gradient w-64 opacity-25 my-0 py-0 rounded-t"></div>
-                </div>
-                <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
-                    <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
-                        <a href="#" class="flex flex-wrap no-underline hover:no-underline">
-                            <p class="w-full text-gray-600 text-xs md:text-sm px-6">
-                                xGETTING STARTED
-                            </p>
-                            <div class="w-full font-bold text-xl text-gray-800 px-6">
-                                Lorem ipsum dolor sit amet.
+                        <div class="flex flex-wrap flex-col-reverse sm:flex-row">
+                            <div class="w-full sm:w-1/2 p-6 mt-6">
+                                <div class="align-middle">
+                                    <h3 class="text-3xl text-gray-800 font-bold leading-none mb-3">
+                                        Lorem ipsum dolor sit amet
+                                    </h3>
+                                    <p class="text-gray-600 mb-8">
+                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu
+                                        nunc
+                                        commodo
+                                        posuere et sit amet ligula.
+                                        <br />
+                                        <br />
+                                    </p>
+                                </div>
                             </div>
-                            <p class="text-gray-800 text-base px-6 mb-5">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc
-                                commodo
-                                posuere et sit amet ligula.
-                            </p>
-                        </a>
-                    </div>
-                    <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
-                        <div class="flex items-center justify-start">
-                            <button
-                                class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
-                                Action
-                            </button>
                         </div>
                     </div>
-                </div>
-                <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
-                    <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
-                        <a href="#" class="flex flex-wrap no-underline hover:no-underline">
-                            <p class="w-full text-gray-600 text-xs md:text-sm px-6">
-                                xGETTING STARTED
-                            </p>
-                            <div class="w-full font-bold text-xl text-gray-800 px-6">
-                                Lorem ipsum dolor sit amet.
+                </section>
+                <section class="bg-white border-b py-8">
+                    <div class="container mx-auto flex flex-wrap pt-4 pb-12">
+                        <h2 class="w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800">
+                            Title
+                        </h2>
+                        <div class="w-full mb-4">
+                            <div class="h-1 mx-auto gradient w-64 opacity-25 my-0 py-0 rounded-t"></div>
+                        </div>
+                        <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
+                            <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
+                                <a href="#" class="flex flex-wrap no-underline hover:no-underline">
+                                    <p class="w-full text-gray-600 text-xs md:text-sm px-6">
+                                        xGETTING STARTED
+                                    </p>
+                                    <div class="w-full font-bold text-xl text-gray-800 px-6">
+                                        Lorem ipsum dolor sit amet.
+                                    </div>
+                                    <p class="text-gray-800 text-base px-6 mb-5">
+                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu
+                                        nunc
+                                        commodo
+                                        posuere et sit amet ligula.
+                                    </p>
+                                </a>
                             </div>
-                            <p class="text-gray-800 text-base px-6 mb-5">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc
-                                commodo
-                                posuere et sit amet ligula.
-                            </p>
-                        </a>
-                    </div>
-                    <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
-                        <div class="flex items-center justify-center">
-                            <button
-                                class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
-                                Action
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
-                    <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
-                        <a href="#" class="flex flex-wrap no-underline hover:no-underline">
-                            <p class="w-full text-gray-600 text-xs md:text-sm px-6">
-                                xGETTING STARTED
-                            </p>
-                            <div class="w-full font-bold text-xl text-gray-800 px-6">
-                                Lorem ipsum dolor sit amet.
+                            <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
+                                <div class="flex items-center justify-start">
+                                    <button
+                                        class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                                        Action
+                                    </button>
+                                </div>
                             </div>
-                            <p class="text-gray-800 text-base px-6 mb-5">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu nunc
-                                commodo
-                                posuere et sit amet ligula.
-                            </p>
-                        </a>
-                    </div>
-                    <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
-                        <div class="flex items-center justify-end">
-                            <button
-                                class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
-                                Action
-                            </button>
+                        </div>
+                        <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
+                            <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
+                                <a href="#" class="flex flex-wrap no-underline hover:no-underline">
+                                    <p class="w-full text-gray-600 text-xs md:text-sm px-6">
+                                        xGETTING STARTED
+                                    </p>
+                                    <div class="w-full font-bold text-xl text-gray-800 px-6">
+                                        Lorem ipsum dolor sit amet.
+                                    </div>
+                                    <p class="text-gray-800 text-base px-6 mb-5">
+                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu
+                                        nunc
+                                        commodo
+                                        posuere et sit amet ligula.
+                                    </p>
+                                </a>
+                            </div>
+                            <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
+                                <div class="flex items-center justify-center">
+                                    <button
+                                        class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                                        Action
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
+                            <div class="flex-1 bg-white rounded-t rounded-b-none overflow-hidden shadow">
+                                <a href="#" class="flex flex-wrap no-underline hover:no-underline">
+                                    <p class="w-full text-gray-600 text-xs md:text-sm px-6">
+                                        xGETTING STARTED
+                                    </p>
+                                    <div class="w-full font-bold text-xl text-gray-800 px-6">
+                                        Lorem ipsum dolor sit amet.
+                                    </div>
+                                    <p class="text-gray-800 text-base px-6 mb-5">
+                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at ipsum eu
+                                        nunc
+                                        commodo
+                                        posuere et sit amet ligula.
+                                    </p>
+                                </a>
+                            </div>
+                            <div class="flex-none mt-auto bg-white rounded-b rounded-t-none overflow-hidden shadow p-6">
+                                <div class="flex items-center justify-end">
+                                    <button
+                                        class="mx-auto lg:mx-0 hover:underline gradient text-white font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+                                        Action
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
-    </x-slot>
-    <x-slot name="footer">
+                </section>
+                <section class="bg-white dark:bg-gray-900">
+                    <div class="max-w-screen-xl px-4 pb-8 mx-auto lg:pb-24 lg:px-6 ">
+                        <h2
+                            class="mb-6 text-3xl font-extrabold tracking-tight text-center text-gray-900 lg:mb-8 lg:text-3xl dark:text-white">
+                            Frequently asked questions</h2>
+                        <div class="max-w-screen-md mx-auto">
+                            <div id="accordion-flush" data-accordion="collapse"
+                                data-active-classes="bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                                data-inactive-classes="text-gray-500 dark:text-gray-400">
+                                <h3 id="accordion-flush-heading-1">
+                                    <button type="button"
+                                        class="flex items-center justify-between w-full py-5 font-medium text-left text-gray-900 bg-white border-b border-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+                                        data-accordion-target="#accordion-flush-body-1" aria-expanded="true"
+                                        aria-controls="accordion-flush-body-1">
+                                        <span>Can I use Landwind in open-source projects?</span>
+                                        <svg data-accordion-icon="" class="w-6 h-6 rotate-180 shrink-0"
+                                            fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd"
+                                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                                clip-rule="evenodd"></path>
+                                        </svg>
+                                    </button>
+                                </h3>
+                                <div id="accordion-flush-body-1" class=""
+                                    aria-labelledby="accordion-flush-heading-1">
+                                    <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+                                        <p class="mb-2 text-gray-500 dark:text-gray-400">Landwind is an open-source
+                                            library of interactive components built on top of Tailwind CSS including
+                                            buttons, dropdowns, modals, navbars, and more.</p>
+                                        <p class="text-gray-500 dark:text-gray-400">Check out this guide to learn how
+                                            to <a href="#"
+                                                class="text-purple-600 dark:text-purple-500 hover:underline">get
+                                                started</a> and start developing websites even faster with components on
+                                            top of Tailwind CSS.</p>
+                                    </div>
+                                </div>
+                                <h3 id="accordion-flush-heading-2">
+                                    <button type="button"
+                                        class="flex items-center justify-between w-full py-5 font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-700 dark:text-gray-400"
+                                        data-accordion-target="#accordion-flush-body-2" aria-expanded="false"
+                                        aria-controls="accordion-flush-body-2">
+                                        <span>Is there a Figma file available?</span>
+                                        <svg data-accordion-icon="" class="w-6 h-6 shrink-0" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd"
+                                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                                clip-rule="evenodd"></path>
+                                        </svg>
+                                    </button>
+                                </h3>
+                                <div id="accordion-flush-body-2" class="hidden"
+                                    aria-labelledby="accordion-flush-heading-2">
+                                    <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+                                        <p class="mb-2 text-gray-500 dark:text-gray-400">Landwind is first
+                                            conceptualized and designed using the Figma software so everything you see
+                                            in the library has a design equivalent in our Figma file.</p>
+                                        <p class="text-gray-500 dark:text-gray-400">Check out the <a href="#"
+                                                class="text-purple-600 dark:text-purple-500 hover:underline">Figma
+                                                design system</a> based on the utility classes from Tailwind CSS and
+                                            components from Landwind.</p>
+                                    </div>
+                                </div>
+                                <h3 id="accordion-flush-heading-3">
+                                    <button type="button"
+                                        class="flex items-center justify-between w-full py-5 font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-700 dark:text-gray-400"
+                                        data-accordion-target="#accordion-flush-body-3" aria-expanded="false"
+                                        aria-controls="accordion-flush-body-3">
+                                        <span>What are the differences between Landwind and Tailwind UI?</span>
+                                        <svg data-accordion-icon="" class="w-6 h-6 shrink-0" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd"
+                                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                                clip-rule="evenodd"></path>
+                                        </svg>
+                                    </button>
+                                </h3>
+                                <div id="accordion-flush-body-3" class="hidden"
+                                    aria-labelledby="accordion-flush-heading-3">
+                                    <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+                                        <p class="mb-2 text-gray-500 dark:text-gray-400">The main difference is that
+                                            the core components from Landwind are open source under the MIT license,
+                                            whereas Tailwind UI is a paid product. Another difference is that Landwind
+                                            relies on smaller and standalone components, whereas Tailwind UI offers
+                                            sections of pages.</p>
+                                        <p class="mb-2 text-gray-500 dark:text-gray-400">However, we actually recommend
+                                            using both Landwind, Landwind Pro, and even Tailwind UI as there is no
+                                            technical reason stopping you from using the best of two worlds.</p>
+                                        <p class="mb-2 text-gray-500 dark:text-gray-400">Learn more about these
+                                            technologies:</p>
+                                        <ul class="pl-5 text-gray-500 list-disc dark:text-gray-400">
+                                            <li><a href="#"
+                                                    class="text-purple-600 dark:text-purple-500 hover:underline">Landwind
+                                                    Pro</a></li>
+                                            <li><a href="#"
+                                                    class="text-purple-600 dark:text-purple-500 hover:underline">Tailwind
+                                                    UI</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <h3 id="accordion-flush-heading-4">
+                                    <button type="button"
+                                        class="flex items-center justify-between w-full py-5 font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-700 dark:text-gray-400"
+                                        data-accordion-target="#accordion-flush-body-4" aria-expanded="false"
+                                        aria-controls="accordion-flush-body-4">
+                                        <span>What about browser support?</span>
+                                        <svg data-accordion-icon="" class="w-6 h-6 shrink-0" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd"
+                                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                                clip-rule="evenodd"></path>
+                                        </svg>
+                                    </button>
+                                </h3>
+                                <div id="accordion-flush-body-4" class="hidden"
+                                    aria-labelledby="accordion-flush-heading-4">
+                                    <div class="py-5 border-b border-gray-200 dark:border-gray-700">
+                                        <p class="mb-2 text-gray-500 dark:text-gray-400">The main difference is that
+                                            the core components from Landwind are open source under the MIT license,
+                                            whereas Tailwind UI is a paid product. Another difference is that Landwind
+                                            relies on smaller and standalone components, whereas Tailwind UI offers
+                                            sections of pages.</p>
+                                        <p class="mb-2 text-gray-500 dark:text-gray-400">However, we actually recommend
+                                            using both Landwind, Landwind Pro, and even Tailwind UI as there is no
+                                            technical reason stopping you from using the best of two worlds.</p>
+                                        <p class="mb-2 text-gray-500 dark:text-gray-400">Learn more about these
+                                            technologies:</p>
+                                        <ul class="pl-5 text-gray-500 list-disc dark:text-gray-400">
+                                            <li><a href="#"
+                                                    class="text-purple-600 dark:text-purple-500 hover:underline">Landwind
+                                                    Pro</a></li>
+                                            <li><a href="#"
+                                                    class="text-purple-600 dark:text-purple-500 hover:underline">Tailwind
+                                                    UI</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
         <x-footer></x-footer>
-    </x-slot>
+    </body>
 
-</x-app-layout>
+</html>
+
