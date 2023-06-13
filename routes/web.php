@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SchoolController;
 use App\Http\Controllers\StyleController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
@@ -37,6 +38,13 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+// Routes accessible to all users
+Route::resource('schools', SchoolController::class)->only(['index', 'show']);
+
+
+
+
 Route::get('locale/{locale}', function ($locale) {
     return redirect()->back()->withCookie('locale', $locale);
 });

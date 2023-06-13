@@ -17,6 +17,7 @@
         "vite": "^4.0.0"
     },
     "dependencies": {
-        "@material-tailwind/react": "^2.0.1"
+        "@material-tailwind/react": "^2.0.1",
+        "tw-elements": "^1.0.0-beta2"
     }
 }

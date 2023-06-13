@@ -20,6 +20,8 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('thumbnail_img')->nullable();
             $table->string('banner_img')->nullable();
+            $table->string('description')->nullable();
+            $table->string('location')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('theme', ['dark', 'light']);

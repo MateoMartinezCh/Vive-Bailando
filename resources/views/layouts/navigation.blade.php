@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700">
+<nav x-data="{ open: false }" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700 z-50">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 lg:px-6 xl:px-8">
         <div class="flex justify-between h-16">
@@ -22,7 +22,7 @@
                     </x-nav-link>
                 </div>
                 <div class="hidden space-x-8 lg:-my-px lg:ml-10 lg:flex">
-                    <x-nav-link :href="route('home')" :active="request()->routeIs('test')">
+                    <x-nav-link :href="route('schools.index')" :active="request()->routeIs('schools.*')">
                         @lang('Schools')
                     </x-nav-link>
                 </div>
@@ -105,7 +105,7 @@
             <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('test')">
                 @lang('Events')
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('test')">
+            <x-responsive-nav-link :href="route('schools.index')" :active="request()->routeIs('schools.*')">
                 @lang('Schools')
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('dancers.index')" :active="request()->routeIs('dancers.index')">

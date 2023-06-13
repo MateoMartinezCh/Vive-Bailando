@@ -10,6 +10,7 @@ module.exports = withMT({
         "./storage/framework/views/*.php",
         "./resources/views/**/*.blade.php",
         "./node_modules/flowbite/**/*.js",
+        "./node_modules/tw-elements/dist/js/**/*.js",
     ],
 
     theme: {
@@ -25,7 +26,7 @@ module.exports = withMT({
                 800: "#6E3FFF",
                 900: "#6533FF",
             },
-            background: "#111827",
+            background: "#072D7D",
             nav_background: "#1F2937",
             card_background: "#374151",
         },
@@ -36,5 +37,5 @@ module.exports = withMT({
         },
     },
 
-    plugins: [forms, require("flowbite/plugin")],
+    plugins: [forms, require("flowbite/plugin")] [require("tw-elements/dist/plugin.cjs")],
 });

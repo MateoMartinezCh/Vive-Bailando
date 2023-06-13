@@ -18,10 +18,12 @@ class UsersSeeder extends Seeder
         $user->name = 'Mateo';
         $user->surnames = 'Martínez Chazarra';
         $user->email = 'mateo@mateo.com';
-        $user->banner_img = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx5fitQFvbb64IVs1b6EtTRp-eYwT9thoYIrqe78zS6tyMsc3nSHS6iIXg6jMWo2Qqne8&usqp=CAU";
+        $user->description = 'Bailarín profesional el cual lleva 10 años bailando y disfrutando de este mundillo actuando y asistiendo a mil eventos.';
+        $user->banner_img = "https://st.depositphotos.com/1018174/2226/i/600/depositphotos_22267941-stock-photo-two-hip-hop-couples-dance.jpg";
         $user->thumbnail_img = "https://w7.pngwing.com/pngs/855/456/png-transparent-hip-hop-dance-street-dance-breakdancing-dance-studio-dance-miscellaneous-photography-shoe-thumbnail.png";
         $user->password = '$2y$10$KJ6rDGVZnPGaTHr5t1nhLeTZExaFeWeeV9.m0X4QoJdL9kGI1AT5O';
         $user->theme = 'dark';
+        $user->location = 'Rojales, Alicante';
         $user->role = 'ADMIN';
         $user->save();
         $user2 = new User();
@@ -29,6 +31,8 @@ class UsersSeeder extends Seeder
         $user2->name = 'Samuel';
         $user2->surnames = 'Martínez Chazarra';
         $user2->email = 'samuel@samuel.com';
+        $user2->description = 'Bailarín retirado que ya solo baila muy de vez en cuando';
+        $user2->location = 'Algorfa, Alicante';
         $user2->banner_img = "";
         $user2->thumbnail_img = "";
         $user2->password = '$2y$10$KJ6rDGVZnPGaTHr5t1nhLeTZExaFeWeeV9.m0X4QoJdL9kGI1AT5O';
